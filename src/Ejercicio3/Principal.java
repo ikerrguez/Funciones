@@ -1,40 +1,44 @@
 package Ejercicio3;
+import java.util.Scanner;
 
 public class Principal {
-
     public static void main(String[] args) {
 
-        int[] arrNotas = {5, 6, 7, 8, 9, 10, 3, 4, 1, 8};
-        pintarContenidoArrayNotas(arrNotas);
-        System.out.println("La media de la clase es: " + calcularLaMedia(arrNotas));
-    }
-
-    public static int calcularLaMayorNota() {
-
-    }
-
-
-    public static double calcularLaMedia(int[]arrNotas){
-        int sumaNotas=0;
-        for(int i=0;i<arrNotas.length;i++){
-            sumaNotas=sumaNotas+arrNotas[i];
-        }
-        return(double) sumaNotas/arrNotas.length;
-
-    }
-    public static boolean calificarAlumno(int[]arrNotas,int pos,int nota){
-        if((nota>=0 && nota<=10) && (pos<arrNotas.length)){
-            arrNotas[pos]=nota;
-            return true;
-        }else{
-            System.out.println("La nota insertada no es válida");
-            return false;
-        }
-    }
-
-    public static void pintarContenidoArrayNotas(int[]arrNotas){
-        for(int i=0;i<arrNotas.length;i++){
-            System.out.print(arrNotas[i] + " | ");
-        }
+        int[] arrNotas = new int[Utilidades.elegirTamanhoArray()];
+        Utilidades.imprimirCabecera();
+        int opcion;
+        do{
+            Utilidades.imprimirMenu();
+            opcion = Utilidades.leerOpcion();
+            switch(opcion){
+                case 1:
+                    //TODO: arreglad código para hacer lo máximo posible dentro de la función calificarAlumno()
+                    int pos;
+                    do{
+                        System.out.println("Elige en qué posición vas a evaluar.");
+                        pos = Utilidades.elegirPosicion(arrNotas);
+                    }while(pos == -2);
+                    System.out.println("Elige cómo calificar con notas de 0 a 10");
+                    int nota = Utilidades.elegirNota();
+                    if(Utilidades.calificarAlumno(arrNotas, pos, nota)){
+                        System.out.println("ALUMNO EVALUADO con la nota: " + nota + " en la posicion " + pos);
+                    }
+                    break;
+                case 2:
+                    System.out.println("La media de la clase es: " + Utilidades.calcularLaMedia(arrNotas));
+                    break;
+                case 3:
+                    System.out.println("La nota mayor de la clase es: " + Utilidades.calcularLaMayorNota(arrNotas));
+                    break;
+                case 4:
+                    System.out.println("La nota menor de la clase es: " + Utilidades.calcularLaMenorNota(arrNotas));
+                    break;
+                case 5:
+                    break;
+                default:
+                    System.out.println("OPCION INCORRECTA");
+            }
+        }while(opcion != 5);
     }
 }
+
