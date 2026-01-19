@@ -15,6 +15,10 @@ public class Taquilla {
         System.out.println("Espectador?");
         boolean espectador = sc.nextBoolean();
         System.out.println("El precio sería " + GestorEntrada.calcularPrecioFinal(edad,espectador));
+
+        System.out.println("Introduzca su butaca");
+        int butaca = sc.nextInt();
+        System.out.println("Vas a ver la peli "+pelicula +" , tienes " +edad+" años " + espectador+ " en la butaca número "+butaca);
     }
 }
 
